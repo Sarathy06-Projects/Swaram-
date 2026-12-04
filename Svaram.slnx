@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/desktop/">
+    <Project Path="desktop/Svaram.Audio/Svaram.Audio.csproj" />
+    <Project Path="desktop/Svaram.Core/Svaram.Core.csproj" />
+    <Project Path="desktop/Svaram.Desktop/Svaram.Desktop.csproj" />
+    <Project Path="desktop/Svaram.Security/Svaram.Security.csproj" />
+    <Project Path="desktop/Svaram.Subscription/Svaram.Subscription.csproj" />
+    <Project Path="desktop/Svaram.Tests/Svaram.Tests.csproj" />
+    <Project Path="desktop/Svaram.Transcription/Svaram.Transcription.csproj" />
+    <Project Path="desktop/Svaram.WindowsIntegration/Svaram.WindowsIntegration.csproj" />
+  </Folder>
+</Solution>
