@@ -10,14 +10,13 @@ public sealed class NeonManagedAuthClient : ISvaramAuthClient, IDisposable
     private AuthSession? _currentSession;
 
     public NeonManagedAuthClient(SvaramApiConfiguration configuration)
+        : this(configuration, CreateHttpHandler())
     {
-        var cookies = new CookieContainer();
-        var handler = new HttpClientHandler
-        {
-            CookieContainer = cookies,
-            UseCookies = true,
-            AllowAutoRedirect = false,
-        };
+    }
+
+    internal NeonManagedAuthClient(SvaramApiConfiguration configuration, HttpMessageHandler handler)
+    {
+        ArgumentNullException.ThrowIfNull(handler);
         _httpClient = new HttpClient(handler) { BaseAddress = configuration.BaseUri };
         _httpClient.Timeout = TimeSpan.FromSeconds(20);
     }
@@ -93,26 +92,36 @@ public sealed class NeonManagedAuthClient : ISvaramAuthClient, IDisposable
         string email,
         CancellationToken cancellationToken)
     {
-        using var response = await _httpClient.GetAsync("api/auth/get-session", cancellationToken);
+        using var response = await _httpClient.GetAsync("api/auth/token", cancellationToken);
         if (!response.IsSuccessStatusCode)
         {
             throw await CreateAuthExceptionAsync(response, cancellationToken);
         }
 
-        if (!response.Headers.TryGetValues("set-auth-jwt", out var jwtValues))
+        using var json = await JsonDocument.ParseAsync(
+            await response.Content.ReadAsStreamAsync(cancellationToken),
+            cancellationToken: cancellationToken);
+        if (!json.RootElement.TryGetProperty("token", out var tokenValue) ||
+            tokenValue.ValueKind != JsonValueKind.String ||
+            string.IsNullOrWhiteSpace(tokenValue.GetString()))
         {
-            throw new InvalidOperationException(
-                "The auth service did not return a JWT. Enable the Managed Better Auth JWT plugin for this branch.");
-        }
-        var token = jwtValues.FirstOrDefault();
-        if (string.IsNullOrWhiteSpace(token))
-        {
-            throw new InvalidOperationException("The auth service returned an empty access token.");
+            throw new InvalidOperationException("The auth service returned no access token. Sign in again.");
         }
 
+        var token = tokenValue.GetString()!;
         var expiresAt = GetTokenExpiry(token);
         _currentSession = new AuthSession(email, token, expiresAt);
         return _currentSession;
+    }
+
+    private static HttpMessageHandler CreateHttpHandler()
+    {
+        return new HttpClientHandler
+        {
+            CookieContainer = new CookieContainer(),
+            UseCookies = true,
+            AllowAutoRedirect = false,
+        };
     }
 
     private static DateTimeOffset GetTokenExpiry(string token)

@@ -1,5 +1,5 @@
 #define AppName "Svaram"
-#define AppVersion "0.2.4"
+#define AppVersion "0.2.5"
 #define AppPublisher "Svaram"
 #define AppExeName "Svaram.Desktop.exe"
 
