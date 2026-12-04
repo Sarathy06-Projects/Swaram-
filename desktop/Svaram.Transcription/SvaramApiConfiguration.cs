@@ -2,6 +2,12 @@ namespace Svaram.Transcription;
 
 public sealed class SvaramApiConfiguration
 {
+#if DEBUG
+    private const string DefaultApiBaseUrl = "http://localhost:3000";
+#else
+    private const string DefaultApiBaseUrl = "https://svaram-backend.vercel.app";
+#endif
+
     public SvaramApiConfiguration(string baseUrl)
     {
         if (!Uri.TryCreate(baseUrl, UriKind.Absolute, out var uri) ||
@@ -16,5 +22,5 @@ public sealed class SvaramApiConfiguration
     public Uri BaseUri { get; }
 
     public static SvaramApiConfiguration FromEnvironment() =>
-        new(Environment.GetEnvironmentVariable("SVARAM_API_BASE_URL") ?? "http://localhost:3000");
+        new(Environment.GetEnvironmentVariable("SVARAM_API_BASE_URL") ?? DefaultApiBaseUrl);
 }

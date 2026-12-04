@@ -21,7 +21,7 @@ Configure these on the server in Vercel. Never place database credentials, the p
 | `RAZORPAY_PRO_PLAN_ID` | Pro checkout | Pre-created monthly Razorpay plan ID. |
 | `RAZORPAY_POWER_PLAN_ID` | Power checkout | Pre-created monthly Razorpay plan ID. |
 
-The desktop accepts `SVARAM_API_BASE_URL` as a per-user/machine environment variable; it must be HTTPS except for localhost development. The default is `http://localhost:3000`. Point it to the deployed Vercel origin for a release build.
+The desktop accepts `SVARAM_API_BASE_URL` as a per-user/machine environment variable; it must be HTTPS except for localhost development. Debug builds default to `http://localhost:3000`; Release builds default to `https://svaram-backend.vercel.app`. Set the variable only when targeting another API origin.
 
 ## Neon setup
 
@@ -57,13 +57,13 @@ The desktop accepts `SVARAM_API_BASE_URL` as a per-user/machine environment vari
    dotnet publish .\desktop\Svaram.Desktop\Svaram.Desktop.csproj -c Release -r win-x64 --self-contained true
    ```
 
-3. Set `SVARAM_API_BASE_URL` to the production HTTPS API origin on the target machine.
+3. Release builds use the production API by default. Set `SVARAM_API_BASE_URL` only when intentionally targeting another HTTPS API origin.
 4. Compile `installer\Svaram.iss` with Inno Setup Compiler (`iscc .\installer\Svaram.iss`).
 5. Sign the installer and binaries with the organization's code-signing certificate before distribution.
-6. Releases are versioned in `Svaram.Desktop.csproj`; the current version is `0.2.3`. There is no auto-update service yet. Updates currently require users to install a newer signed installer.
+6. Releases are versioned in `Svaram.Desktop.csproj`; the current version is `0.2.4`. There is no auto-update service yet. Updates currently require users to install a newer signed installer.
 7. Test a clean install, upgrade, uninstall, multi-monitor positioning, global shortcut, text insertion, and clipboard restoration on supported Windows systems.
 
-The `0.2.0` installer was smoke-tested in an isolated temporary directory: install, app startup, and uninstall succeeded. The `0.2.1` offline-demo installer was compiled, installed over the existing per-user install, and launched. Version `0.2.2` restores sign-in and transcription controls. Version `0.2.3` adds visible labels and accessibility names to the account fields; its installer is unsigned and has not been installed or run. No signed release or update channel exists.
+The `0.2.0` installer was smoke-tested in an isolated temporary directory: install, app startup, and uninstall succeeded. The `0.2.1` offline-demo installer was compiled, installed over the existing per-user install, and launched. Version `0.2.2` restores sign-in and transcription controls. Version `0.2.3` adds visible labels and accessibility names to the account fields. Version `0.2.4` defaults Release builds to the production API instead of localhost; its installer is unsigned and has not been installed or run. No signed release or update channel exists.
 
 ## Current validation and remaining release gates
 
