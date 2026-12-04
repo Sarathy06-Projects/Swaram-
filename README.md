@@ -10,7 +10,7 @@ Svaram is a Windows voice-typing application with a serverless Next.js backend.
 - Deepgram temporary-token authorization and direct prerecorded upload using Nova-3 multilingual settings.
 - Server-side quota reservations/reconciliation and Razorpay subscription endpoints.
 
-The Windows app currently has no payment UI. Local recording works without cloud configuration; sign-in and transcription require the backend environment described in [deployment documentation](./docs/DEPLOYMENT.md). No live Deepgram, auth, billing, or production deployment verification has been completed.
+The Windows app currently has no payment UI. Local recording works without cloud configuration; sign-in and transcription require the backend environment described in [deployment documentation](./docs/DEPLOYMENT.md). The backend is deployed at https://svaram-backend.vercel.app, and its health endpoint reports the database as available. Live sign-in and transcription have not been verified; `DEEPGRAM_API_KEY` is not configured.
 
 Deepgram temporary grants are not scoped to one app session. See the quota/security limitation in [API contracts](./docs/API_CONTRACTS.md) before treating usage limits as abuse-proof.
 

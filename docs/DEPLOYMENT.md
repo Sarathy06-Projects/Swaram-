@@ -1,6 +1,6 @@
 # Deployment and release checklist
 
-The existing Neon `Swaram` project and Vercel `svaram-backend` project are linked. Neon Managed Auth is enabled, and Vercel has the public Auth endpoints and Node.js 24 runtime configured. Required database/provider secrets are not configured, no production deployment has been run, and the installer is unsigned. Do not treat this as production-launched.
+The existing Neon `Swaram` project and Vercel `svaram-backend` project are linked. The production backend is deployed at https://svaram-backend.vercel.app (2026-12-05); `/api/health` reports both the API and database as healthy. The initial Prisma migration was tested on a temporary Neon branch and applied to production. The previously exposed `neondb_owner` password was reset; the app uses a separate scoped role. `DEEPGRAM_API_KEY` is still missing, so transcription is unavailable. Live sign-in has not been verified, paid checkout is not enabled, and the installer is unsigned.
 
 ## Required environment variables
 
@@ -25,7 +25,7 @@ The desktop accepts `SVARAM_API_BASE_URL` as a per-user/machine environment vari
 
 ## Neon setup
 
-1. Rotate any credentials previously pasted into chat before configuring a project.
+1. Rotate any credentials previously pasted into chat before configuring a project. The production `neondb_owner` password previously shared for this project was reset on 2026-12-05; update any other consumers of that old connection string.
 2. Select an existing Neon project in an AWS region; Neon Managed Auth is not available in all regions and cannot be enabled with IP Allow or Private Networking.
 3. Configure the pooled runtime connection in `DATABASE_URL`, and the direct migration connection in `DIRECT_DATABASE_URL`.
 4. Configure Neon Managed Auth for the matching branch (`backend/neon.ts` declares `auth: true`); add local, preview, and production app origins to the Auth trusted-domain allowlist.
@@ -35,11 +35,11 @@ The desktop accepts `SVARAM_API_BASE_URL` as a per-user/machine environment vari
 ## Vercel setup
 
 1. The `svaram-backend` Vercel project is linked to `backend`; `backend/vercel.json` sets the Next.js framework, `npm ci`, and Prisma generation plus the production build.
-2. Set the remaining server environment variables above in the appropriate environments. Only the public Neon Auth base/JWKS URLs are configured so far.
-3. Apply Prisma migrations as an explicit release step (`npm run db:generate`, then `npm run db:migrate` against the intended database).
+2. Production currently has encrypted `DATABASE_URL`, `DIRECT_DATABASE_URL`, and `NEON_AUTH_COOKIE_SECRET` values, plus `NEON_AUTH_BASE_URL` and `NEON_AUTH_JWKS_URL`. Add `DEEPGRAM_API_KEY` to enable transcription. Razorpay variables are intentionally absent while payment UI is disabled.
+3. The initial Prisma migration was tested on a short-lived production clone and applied to the production branch on 2026-12-05. For future migrations, run `npm run db:generate` and `npm run db:migrate` against the intended database.
 4. Configure Neon Auth trusted domains for every app origin used for sign-in.
 5. Set Razorpay's webhook URL to `/api/billing/webhook`, configure its signing secret, and subscribe to activation, charge, cancellation, and halt events.
-6. Verify deployment health and all protected routes before enabling paid plans. No deployment has been run from this workspace.
+6. Verify deployment health and all protected routes before enabling paid plans. The current production deployment is Ready and `/api/health` returns `status: ok` and `database: ok`; authenticated and provider-backed flows still require live tests.
 
 ## Deepgram setup
 
@@ -69,7 +69,8 @@ The `0.2.0` installer was smoke-tested in an isolated temporary directory: insta
 
 - Local backend unit tests, lint, typecheck, and Next.js production build pass.
 - Local .NET Release build and the existing desktop test suite pass.
-- No live Neon Auth, database migration, Deepgram upload/transcription, Tamil-English quality, Razorpay checkout/webhook, or Vercel deployment test has been run.
-- A Vercel production build compiled Next.js successfully, but local packaging failed on Windows while creating symlinks (`EPERM`); remote Vercel packaging has not been tested.
+- The production Prisma migration was tested on a temporary Neon branch, applied to production, and verified up to date.
+- The Vercel production deployment built successfully and its health endpoint reports the database as healthy. No live Neon Auth, Deepgram upload/transcription, Tamil-English quality, or Razorpay checkout/webhook test has been run.
+- Local Vercel packaging previously failed on Windows while creating symlinks (`EPERM`); the remote Vercel production build and deployment succeeded.
 - No manual UI testing has been done in Notepad, Word, Chrome, Edge, WhatsApp, Telegram, Discord, or VS Code.
 - Installer upgrade testing, signing, production monitoring, privacy retention review, and abuse-proof quota design remain release gates.
