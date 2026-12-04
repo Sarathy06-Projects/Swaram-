@@ -1,6 +1,6 @@
 # Deployment and release checklist
 
-The existing Neon `Swaram` project and Vercel `svaram-backend` project are linked. The production backend is deployed at https://svaram-backend.vercel.app (2026-12-05); `/api/health` reports both the API and database as healthy. The initial Prisma migration was tested on a temporary Neon branch and applied to production. The previously exposed `neondb_owner` password was reset; the app uses a separate scoped role. `DEEPGRAM_API_KEY` is still missing, so transcription is unavailable. Live sign-in has not been verified, paid checkout is not enabled, and the installer is unsigned.
+The existing Neon `Swaram` project and Vercel `svaram-backend` project are linked. The production backend is deployed at https://svaram-backend.vercel.app (2026-12-05); `/api/health` reports both the API and database as healthy. The initial Prisma migration was tested on a temporary Neon branch and applied to production. The previously exposed `neondb_owner` password was reset; the app uses a separate scoped role. `DEEPGRAM_API_KEY` is configured in Vercel Production, but live sign-in and transcription have not been verified. Paid checkout is not enabled, and the installer is unsigned.
 
 ## Required environment variables
 
@@ -35,7 +35,7 @@ The desktop accepts `SVARAM_API_BASE_URL` as a per-user/machine environment vari
 ## Vercel setup
 
 1. The `svaram-backend` Vercel project is connected to this GitHub repository with Git Root Directory `backend`; `backend/vercel.json` sets the Next.js framework, `npm ci`, and Prisma generation plus the production build.
-2. Production currently has encrypted `DATABASE_URL`, `DIRECT_DATABASE_URL`, and `NEON_AUTH_COOKIE_SECRET` values, plus `NEON_AUTH_BASE_URL` and `NEON_AUTH_JWKS_URL`. Add `DEEPGRAM_API_KEY` to enable transcription. Razorpay variables are intentionally absent while payment UI is disabled.
+2. Production has encrypted `DATABASE_URL`, `DIRECT_DATABASE_URL`, `NEON_AUTH_COOKIE_SECRET`, and `DEEPGRAM_API_KEY` values, plus `NEON_AUTH_BASE_URL` and `NEON_AUTH_JWKS_URL`. Keep the permanent Deepgram key server-side. Razorpay variables are intentionally absent while payment UI is disabled.
 3. The initial Prisma migration was tested on a short-lived production clone and applied to the production branch on 2026-12-05. For future migrations, run `npm run db:generate` and `npm run db:migrate` against the intended database.
 4. Configure Neon Auth trusted domains for every app origin used for sign-in.
 5. Set Razorpay's webhook URL to `/api/billing/webhook`, configure its signing secret, and subscribe to activation, charge, cancellation, and halt events.
@@ -43,7 +43,7 @@ The desktop accepts `SVARAM_API_BASE_URL` as a per-user/machine environment vari
 
 ## Deepgram setup
 
-1. Create and store a permanent Deepgram API key only as Vercel's `DEEPGRAM_API_KEY`.
+1. The permanent Deepgram API key is configured as Vercel's `DEEPGRAM_API_KEY`; keep it server-side and never put it in the desktop app.
 2. Verify grant availability and prerecorded upload behavior using a non-production account.
 3. Test English, Tamil-English, and Hindi recordings, 401 token refresh, retries, provider failures, and server-side usage reconciliation.
 4. Note the security limitation documented in [API_CONTRACTS.md](./API_CONTRACTS.md): the short-lived grant is not restricted to one app session.
