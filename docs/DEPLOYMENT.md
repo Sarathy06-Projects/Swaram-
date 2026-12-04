@@ -60,10 +60,10 @@ The desktop accepts `SVARAM_API_BASE_URL` as a per-user/machine environment vari
 3. Set `SVARAM_API_BASE_URL` to the production HTTPS API origin on the target machine.
 4. Compile `installer\Svaram.iss` with Inno Setup Compiler (`iscc .\installer\Svaram.iss`).
 5. Sign the installer and binaries with the organization's code-signing certificate before distribution.
-6. Releases are versioned in `Svaram.Desktop.csproj`; the current version is `0.2.2`. There is no auto-update service yet. Updates currently require users to install a newer signed installer.
+6. Releases are versioned in `Svaram.Desktop.csproj`; the current version is `0.2.3`. There is no auto-update service yet. Updates currently require users to install a newer signed installer.
 7. Test a clean install, upgrade, uninstall, multi-monitor positioning, global shortcut, text insertion, and clipboard restoration on supported Windows systems.
 
-The `0.2.0` installer was smoke-tested in an isolated temporary directory: install, app startup, and uninstall succeeded. The `0.2.1` offline-demo installer was compiled, installed over the existing per-user install, and launched. Version `0.2.2` restores sign-in and transcription controls but has not yet been installed or run. Installers are unsigned; no signed release or update channel exists.
+The `0.2.0` installer was smoke-tested in an isolated temporary directory: install, app startup, and uninstall succeeded. The `0.2.1` offline-demo installer was compiled, installed over the existing per-user install, and launched. Version `0.2.2` restores sign-in and transcription controls. Version `0.2.3` adds visible labels and accessibility names to the account fields; its installer is unsigned and has not been installed or run. No signed release or update channel exists.
 
 ## Current validation and remaining release gates
 

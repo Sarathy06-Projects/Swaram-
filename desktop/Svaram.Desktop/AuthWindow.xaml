@@ -1,7 +1,7 @@
 <Window x:Class="Svaram.Desktop.AuthWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Svaram account" Height="390" Width="430"
+        Title="Svaram account" Height="460" Width="430"
         WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
         Background="#F4F6F2">
     <Grid Margin="28">
@@ -17,13 +17,26 @@
                    Foreground="#1F2D25" />
         <TextBlock Grid.Row="1" Text="Use your Svaram account to start cloud transcription."
                    TextWrapping="Wrap" Foreground="#718077" Margin="0,8,0,20" />
-        <TextBox x:Name="NameInput" Grid.Row="2" Padding="10" Margin="0,0,0,9"
-                 ToolTip="Name (only needed to create an account)" />
-        <TextBox x:Name="EmailInput" Grid.Row="3" Padding="10" Margin="0,0,0,9"
-                 ToolTip="Email address" />
+        <StackPanel Grid.Row="2" Margin="0,0,0,9">
+            <TextBlock Text="Name (for new accounts)" Foreground="#43544A"
+                       FontSize="12" Margin="0,0,0,4" />
+            <TextBox x:Name="NameInput" Padding="10"
+                     ToolTip="Name (only needed to create an account)"
+                     AutomationProperties.Name="Name (for new accounts)" />
+        </StackPanel>
+        <StackPanel Grid.Row="3" Margin="0,0,0,9">
+            <TextBlock Text="Email" Foreground="#43544A"
+                       FontSize="12" Margin="0,0,0,4" />
+            <TextBox x:Name="EmailInput" Padding="10"
+                     ToolTip="Email address"
+                     AutomationProperties.Name="Email" />
+        </StackPanel>
         <StackPanel Grid.Row="4">
+            <TextBlock Text="Password" Foreground="#43544A"
+                       FontSize="12" Margin="0,0,0,4" />
             <PasswordBox x:Name="PasswordInput" Padding="10" Margin="0,0,0,10"
-                         ToolTip="Password" />
+                         ToolTip="Password"
+                         AutomationProperties.Name="Password" />
             <TextBlock x:Name="StatusText" Foreground="#A0473A" TextWrapping="Wrap"
                        Margin="0,0,0,8" />
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
