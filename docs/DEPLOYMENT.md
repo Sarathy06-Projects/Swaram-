@@ -34,7 +34,7 @@ The desktop accepts `SVARAM_API_BASE_URL` as a per-user/machine environment vari
 
 ## Vercel setup
 
-1. The `svaram-backend` Vercel project is linked to `backend`; `backend/vercel.json` sets the Next.js framework, `npm ci`, and Prisma generation plus the production build.
+1. The `svaram-backend` Vercel project is connected to this GitHub repository with Git Root Directory `backend`; `backend/vercel.json` sets the Next.js framework, `npm ci`, and Prisma generation plus the production build.
 2. Production currently has encrypted `DATABASE_URL`, `DIRECT_DATABASE_URL`, and `NEON_AUTH_COOKIE_SECRET` values, plus `NEON_AUTH_BASE_URL` and `NEON_AUTH_JWKS_URL`. Add `DEEPGRAM_API_KEY` to enable transcription. Razorpay variables are intentionally absent while payment UI is disabled.
 3. The initial Prisma migration was tested on a short-lived production clone and applied to the production branch on 2026-12-05. For future migrations, run `npm run db:generate` and `npm run db:migrate` against the intended database.
 4. Configure Neon Auth trusted domains for every app origin used for sign-in.
